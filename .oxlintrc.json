@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn"
+  },
+  "env": { "browser": true, "es2024": true },
+  "rules": {
+    // The automatic JSX runtime is in use (`"jsx": "react-jsx"`), so React does
+    // not need to be in scope.
+    "react/react-in-jsx-scope": "off",
+
+    // Duplicates the native `react/exhaustive-effect-dependencies`, which stays
+    // on. Unlike that rule, this one ignores inline disable comments.
+    "react-hooks/exhaustive-deps": "off"
+  },
+  "overrides": [
+    {
+      // Written by the shadcn CLI and reinstated verbatim on every
+      // `shadcn add`, so any fix here is undone at the next update.
+      "files": ["src/components/ui/**", "src/lib/utils.ts"],
+      "rules": {
+        "react/jsx-no-constructed-context-values": "off",
+        // item.tsx's ItemGroup is a <div role="list"> by design: it takes any
+        // children, including the TOC's <li> items.
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["dist/", ".turbo/", ".output/", "**/routeTree.gen.ts"]
+}
