@@ -120,6 +120,21 @@ export const reference: Section[] = [
         ],
       },
       {
+        title: "Compliments",
+        entries: [
+          {
+            term: "complimentsFile",
+            description:
+              "Optional path to your own compliments file, used instead of the defaults in [`compliments.json`](https://github.com/ryck/trmnl-x/blob/main/compliments.json). Relative paths resolve next to `config.json`.",
+          },
+          {
+            term: "compliments",
+            description:
+              'Optional entries added to the list in use, under the same keys, e.g. `{"12-03": ["Happy anniversary!"]}`.',
+          },
+        ],
+      },
+      {
         title: "Server",
         entries: [
           {
@@ -140,6 +155,47 @@ export const reference: Section[] = [
             term: "server.renderMinutes",
             description:
               "How often the pages are re-rendered. Defaults to `5`.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "compliments",
+    title: "Compliments",
+    intro:
+      'The footer picks one compliment per render by weighted lottery: every pool that matches the moment goes in the draw with its weight. Each key’s weight is shared by its entries, so a single `"12-25": ["Happy Christmas!"]` still wins most of the time on the day.',
+    groups: [
+      {
+        entries: [
+          { term: "YYYY-MM-DD", description: "That exact date. Weight 400." },
+          {
+            term: "MM-DD",
+            description: "That day every year, e.g. `12-25`. Weight 300.",
+          },
+          {
+            term: "birthday",
+            description:
+              "Someone in `people[]` has a birthday; `{name}` is replaced with their name. Weight 300.",
+          },
+          {
+            term: "morning, afternoon, evening, night",
+            description: "9–12, 12–18, 18–22, otherwise. Weight 60.",
+          },
+          {
+            term: "day_<weather>, night_<weather>",
+            description:
+              "The current OpenWeather condition (`clear`, `clouds`, `rain`, `drizzle`, `snow`, `thunderstorm`, `mist`…) by day or night. Weight 40.",
+          },
+          { term: "<weather>", description: "The same, any time. Weight 30." },
+          {
+            term: "holiday",
+            description:
+              "Today is a UK or Spanish regional bank holiday. Weight 50.",
+          },
+          {
+            term: "anytime",
+            description: "The fallback when fewer than 10 match. Weight 10.",
           },
         ],
       },
