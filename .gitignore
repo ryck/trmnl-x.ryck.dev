@@ -18,3 +18,5 @@ todos.json
 
 # typescript
 *.tsbuildinfo
+
+scripts/og-image.resolved.html

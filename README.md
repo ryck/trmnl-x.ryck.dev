@@ -21,3 +21,8 @@ Checks (also run in CI): `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pn
 
 - **Reference page:** [`src/data/reference.ts`](./src/data/reference.ts) mirrors the trmnl-x README, which is the source of truth.
 - **Screens:** `public/screens/*.png` are copies of `docs/*.png` in the trmnl-x repo, rendered from a demo config and cut to 16 greys. Copy them again when the screens change.
+- **OG card:** `public/og.gif` (and `og.mp4` beside it, for Telegram) shows the device cycling through every screen. It is rendered from `scripts/og-image.html` by `scripts/images.mjs` (needs Playwright's Chromium and ffmpeg); re-run it after the screens change:
+
+  ```sh
+  pnpm build && pnpm images
+  ```
