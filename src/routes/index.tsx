@@ -88,7 +88,7 @@ function Home() {
           <div className="flex items-center gap-3">
             <Eyebrow>e-ink · byos · docker</Eyebrow>
             <Badge
-              variant="outline"
+              variant="destructive"
               className="font-mono tracking-wide uppercase"
               title="Still in development: config keys and the image may change"
             >
