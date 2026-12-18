@@ -266,6 +266,17 @@ export const reference: Section[] = [
       "Needs Node 22+ and Google Chrome. The preview re-renders on every change and reloads the browser by itself.",
     groups: [
       {
+        title: "Extending",
+        entries: [
+          {
+            term: "AGENTS.md",
+            href: repo("AGENTS.md"),
+            description:
+              "A map of the code and step-by-step recipes for adding widgets, pages and data sources, with the e-ink and privacy rules. Written for AI coding agents; point yours at it.",
+          },
+        ],
+      },
+      {
         title: "Commands",
         entries: [
           {
