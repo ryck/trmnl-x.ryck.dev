@@ -10,6 +10,7 @@ import {
   TabletIcon,
 } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 import { Eyebrow } from "@/components/eyebrow"
@@ -84,7 +85,16 @@ function Home() {
     <SiteShell>
       <main>
         <section className="mx-auto w-full max-w-5xl px-6 pt-16 pb-10">
-          <Eyebrow>e-ink · byos · docker</Eyebrow>
+          <div className="flex items-center gap-3">
+            <Eyebrow>e-ink · byos · docker</Eyebrow>
+            <Badge
+              variant="outline"
+              className="font-mono tracking-wide uppercase"
+              title="Still in development: config keys and the image may change"
+            >
+              Alpha
+            </Badge>
+          </div>
 
           <div className="mt-4 flex items-start justify-between gap-6">
             <h1 className="max-w-2xl font-heading text-4xl font-medium tracking-tight text-balance sm:text-5xl">
