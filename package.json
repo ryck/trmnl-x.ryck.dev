@@ -20,7 +20,8 @@
     "format:check": "oxfmt --check",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sync:changelog": "cp ../trmnl-x/CHANGELOG.md src/data/changelog.md"
+    "sync:changelog": "cp ../trmnl-x/CHANGELOG.md src/data/changelog.md",
+    "ncu": "pnpm dlx npm-check-updates --interactive --format group --cooldown 1d"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
