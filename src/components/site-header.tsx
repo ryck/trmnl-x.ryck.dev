@@ -33,6 +33,13 @@ export function SiteHeader() {
           >
             Reference
           </Link>
+          <Link
+            to="/changelog"
+            className={textLink}
+            activeProps={{ className: textLinkActive }}
+          >
+            Changelog
+          </Link>
           <a
             href={site.github}
             target="_blank"

@@ -24,7 +24,7 @@ export const reference: Section[] = [
   {
     id: "configuration",
     title: "Configuration",
-    intro: `Everything personal (location, people, stops, schedules) and every secret lives in one \`config.json\`, never in the code or the image. It is read from \`~/.config/trmnl/config.json\`, or the path in \`TRMNL_CONFIG\`. Start from [\`config.example.json\`](${repo("config.example.json")}).`,
+    intro: `Everything personal (location, people, stops, schedules) and every secret lives in one \`config.json\`, never in the code or the image. It is read from \`config.json\` in the project folder (\`/app/config.json\` in Docker), or the path in \`TRMNL_CONFIG\`. Start from [\`config.example.json\`](${repo("config.example.json")}).`,
     groups: [
       {
         title: "General",

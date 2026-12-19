@@ -19,7 +19,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sync:changelog": "cp ../trmnl-x/CHANGELOG.md src/data/changelog.md"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

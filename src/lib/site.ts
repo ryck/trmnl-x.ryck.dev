@@ -9,9 +9,10 @@ export const site = {
   readme: "https://github.com/ryck/trmnl-x#readme",
   configExample:
     "https://github.com/ryck/trmnl-x/blob/main/config.example.json",
+  changelog: "https://github.com/ryck/trmnl-x/blob/main/CHANGELOG.md",
   compose: "https://github.com/ryck/trmnl-x/blob/main/server/compose.yaml",
   image: "ghcr.io/ryck/trmnl-x-server",
 } as const
 
 /** Run the published image with your config mounted read-only. */
-export const runCommand = `docker run -d -p 4322:4322 -v ./config.json:/home/node/.config/trmnl/config.json:ro ${site.image}`
+export const runCommand = `docker run -d -p 4322:4322 -v ./config.json:/app/config.json:ro ${site.image}`
