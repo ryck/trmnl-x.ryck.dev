@@ -51,13 +51,13 @@
     "oxlint": "^1.95.0",
     "playwright": "latest",
     "portless": "^0.18.1",
-    "typescript": "^7",
+    "typescript": "^7.1.2",
     "vite": "^8",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": "24.x",
+    "node": "26.x",
     "pnpm": ">=11.0.0"
   }
 }
