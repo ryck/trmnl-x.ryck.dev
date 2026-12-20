@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router"
-import { cn } from "@/lib/utils"
 
 import { GithubIcon } from "./github-icon"
-import { textLink, textLinkActive } from "@/lib/link"
+import { navLink, navLinkActive } from "@/lib/link"
 import { site } from "@/lib/site"
 import { ThemeToggle } from "./theme-toggle"
 import { Wordmark } from "./wordmark"
@@ -20,23 +19,23 @@ export function SiteHeader() {
         </Link>
 
         {/*
-          Text links rather than ghost buttons: these navigate, and the
-          underline is the affordance the rest of the site uses. It also drops
-          the `nativeButton={false}` dance Base UI needs to render a Button as
-          an anchor.
+          Text links rather than ghost buttons, styled as on ryck.dev: these
+          navigate, and the current page is marked by a line of the accent.
+          It also drops the `nativeButton={false}` dance Base UI needs to
+          render a Button as an anchor.
         */}
         <nav className="flex items-center gap-3 font-mono text-xs text-muted-foreground max-[359px]:gap-1.5 sm:gap-6 sm:text-sm">
           <Link
             to="/reference"
-            className={textLink}
-            activeProps={{ className: textLinkActive }}
+            className={navLink}
+            activeProps={{ className: navLinkActive }}
           >
             Reference
           </Link>
           <Link
             to="/changelog"
-            className={textLink}
-            activeProps={{ className: textLinkActive }}
+            className={navLink}
+            activeProps={{ className: navLinkActive }}
           >
             Changelog
           </Link>
@@ -47,12 +46,10 @@ export function SiteHeader() {
             // Named for phones, where the visible label is hidden and the icon
             // is aria-hidden, which left an unnamed link (axe: link-name).
             aria-label="GitHub"
-            // The icon sits outside the underline, so the decoration tracks the
-            // label rather than striking through the mark.
             className="flex items-center gap-1.5 transition-colors hover:text-foreground"
           >
             <GithubIcon className="size-[15px]" />
-            <span className={cn(textLink, "hidden sm:inline")}>GitHub</span>
+            <span className="hidden sm:inline">GitHub</span>
           </a>
           <ThemeToggle />
         </nav>
