@@ -18,6 +18,7 @@ What changed in how trmnl-x works, newest first and grouped by day. Docs, screen
 ### Fixed
 
 - A config without a `trains` section renders without the trains list instead of failing.
+- People's names and bin names with `&` or `<` show as written instead of breaking the page.
 
 ## 2026-12-19
 
