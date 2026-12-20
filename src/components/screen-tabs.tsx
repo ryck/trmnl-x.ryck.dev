@@ -18,7 +18,7 @@ const SCREENS = [
     label: "Family",
     Icon: UsersIcon,
     caption:
-      "Everyone’s age to the day, a countdown to Christmas, the month with weekends and UK and Spanish regional bank holidays, and a QR code that joins the guest Wi-Fi.",
+      "Everyone’s age to the day, a countdown to Christmas, the month with weekends and bank holidays for up to two countries or regions, and a QR code that joins the guest Wi-Fi.",
   },
   {
     id: "outside",

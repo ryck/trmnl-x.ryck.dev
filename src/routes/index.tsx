@@ -40,7 +40,7 @@ const HIGHLIGHTS = [
   },
   {
     title: "Live data that never blanks",
-    body: "Weather from OpenWeather, buses from TfL, trains from [Realtime Trains](https://www.realtimetrains.co.uk), air quality from WAQI, holidays from gov.uk and Nager.Date. A flaky API falls back to its last good answer.",
+    body: "Weather from OpenWeather, buses from TfL, trains from [Realtime Trains](https://www.realtimetrains.co.uk), air quality from WAQI, holidays from Nager.Date. A flaky API falls back to its last good answer.",
   },
   {
     title: "One file for everything personal",

@@ -74,9 +74,19 @@ export const reference: Section[] = [
         title: "Calendar and people",
         entries: [
           {
-            term: "spainRegion.code, .name",
+            term: "holidays[]",
             description:
-              "ISO 3166-2 region for Spanish regional holidays from [Nager.Date](https://date.nager.at), e.g. `ES-MD`. UK holidays come from [gov.uk](https://www.gov.uk/bank-holidays.json) (England and Wales).",
+              'Up to two bank holiday calendars from [Nager.Date](https://date.nager.at): the first is filled on the calendar, the second outlined. Default: `[{"country": "GB", "region": "GB-ENG", "label": "UK bank holiday", "localNames": true}]`.',
+          },
+          {
+            term: "holidays[].country, .region",
+            description:
+              "[Country code](https://date.nager.at/Country), e.g. `GB` or `ES`, and an optional ISO 3166-2 region whose own holidays are added to the nationwide ones, e.g. `GB-SCT` or `ES-MD`. Without a region the UK loses Easter Monday and the August bank holiday.",
+          },
+          {
+            term: "holidays[].label, .localNames",
+            description:
+              "Name in the calendar legend (default: the region or country code), and `true` to show holiday names in the local language instead of English, which also gives `GB` “Boxing Day” rather than “St. Stephen’s Day”.",
           },
           {
             term: "people[]",
@@ -191,7 +201,7 @@ export const reference: Section[] = [
           {
             term: "holiday",
             description:
-              "Today is a UK or Spanish regional bank holiday. Weight 50.",
+              "Today is a holiday in one of the `holidays` calendars. Weight 50.",
           },
           {
             term: "anytime",
