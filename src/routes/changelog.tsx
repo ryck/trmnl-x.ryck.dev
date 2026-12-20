@@ -85,7 +85,7 @@ function Changelog() {
                   <h3 className="mb-2 font-mono text-xs tracking-[0.2em] text-primary uppercase">
                     {group.title}
                   </h3>
-                  <ul className="max-w-2xl list-disc space-y-2 pl-5 text-sm text-pretty text-muted-foreground">
+                  <ul className="max-w-2xl list-disc space-y-2 pl-5 text-sm text-pretty wrap-anywhere text-muted-foreground">
                     {group.entries.map((entry) => (
                       <li key={entry}>
                         <InlineText text={entry} />
