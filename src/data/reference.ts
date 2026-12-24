@@ -165,7 +165,7 @@ export const reference: Section[] = [
           {
             term: "Outside",
             description:
-              "`tiles`, `chart`, `week`; `weather` and `summary` appear here too.",
+              "`moon` (at the right of the current weather), `tiles`, `chart`, `week`; `weather` and `summary` appear here too.",
           },
           {
             term: "Every page",
