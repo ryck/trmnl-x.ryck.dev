@@ -102,7 +102,7 @@ function Home() {
               <span className="text-primary">served from your own box.</span>
             </h1>
             {/* Decorative: the wordmark in the header already names the site */}
-            <MarkIcon className="size-16 shrink-0 text-foreground sm:size-28" />
+            <MarkIcon className="hidden size-28 shrink-0 text-foreground md:block" />
           </div>
 
           <p className="mt-4 max-w-xl text-lg text-pretty text-muted-foreground">
