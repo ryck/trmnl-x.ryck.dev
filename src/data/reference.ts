@@ -145,6 +145,35 @@ export const reference: Section[] = [
         ],
       },
       {
+        title: "Blocks",
+        entries: [
+          {
+            term: "blocks",
+            description:
+              'Optional on/off switch per block, e.g. `{"trains": {"enabled": false}}`. Anything not listed stays on. A disabled block isn’t fetched and doesn’t need its config section, and a column with every block off disappears so the others widen.',
+          },
+          {
+            term: "Home",
+            description:
+              "`weather`, `summary`, `hourly`, `forecast`, `aqi`, `progress`, `buses`, `trains`, `bins`.",
+          },
+          {
+            term: "Family",
+            description:
+              "`ages`, `wifi`, `calendar`, and `holidays` (the list under the calendar).",
+          },
+          {
+            term: "Outside",
+            description:
+              "`tiles`, `chart`, `week`; `weather` and `summary` appear here too.",
+          },
+          {
+            term: "Every page",
+            description: "`compliment`, the footer.",
+          },
+        ],
+      },
+      {
         title: "Server",
         entries: [
           {

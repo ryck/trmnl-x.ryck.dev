@@ -2,6 +2,18 @@
 
 What changed in how trmnl-x works, newest first and grouped by day. Docs, screenshots and other internal changes are left out.
 
+## 2026-12-24
+
+### Added
+
+- `blocks` in `config.json` turns any block off with `{"<name>": {"enabled": false}}`. Disabled blocks aren't fetched, columns left empty disappear, and an unknown name prints a warning with the valid ones.
+- The live preview has the trmnl-x favicon, with a red accent.
+
+### Fixed
+
+- People's names and bin names with `&` or `<` show as written instead of breaking the page.
+- A bins section without `holidayExceptions` or `cutoffHour` no longer stops the render.
+
 ## 2026-12-20
 
 ### Added
@@ -18,7 +30,6 @@ What changed in how trmnl-x works, newest first and grouped by day. Docs, screen
 ### Fixed
 
 - A config without a `trains` section renders without the trains list instead of failing.
-- People's names and bin names with `&` or `<` show as written instead of breaking the page.
 
 ## 2026-12-19
 
