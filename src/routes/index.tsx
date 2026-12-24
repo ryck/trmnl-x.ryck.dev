@@ -189,11 +189,12 @@ function CopyableCommand({
   const { copied, copy } = useCopy(command)
 
   return (
-    // Wraps on a phone rather than scrolling: a sideways-scrolling box must be
-    // keyboard-focusable (axe: scrollable-region-focusable), and the copy
-    // button gives the exact line either way.
+    // Truncates below lg rather than scrolling: a sideways-scrolling box must
+    // be keyboard-focusable (axe: scrollable-region-focusable), and the copy
+    // button gives the exact line either way. From lg up it wraps if it must,
+    // at spaces first and inside a long path only when it has to.
     <div className="flex max-w-full items-center gap-2 rounded-lg border bg-muted/50 py-1 pr-1 pl-3">
-      <code className="min-w-0 font-mono text-sm [overflow-wrap:anywhere]">
+      <code className="min-w-0 truncate font-mono text-sm lg:overflow-visible lg:[overflow-wrap:anywhere] lg:whitespace-normal">
         {command}
       </code>
       <Button
