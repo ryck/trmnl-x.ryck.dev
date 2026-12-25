@@ -22,7 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { EinkFilter, PanelFrame } from "@/components/panel-frame"
+import { PanelFrame } from "@/components/panel-frame"
 import { moments, previewPages, type PreviewPage } from "@/data/preview"
 import { cn } from "@/lib/utils"
 
@@ -79,8 +79,12 @@ export function PreviewViewer() {
     function onKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return
       // The tabs and toggles handle their own arrow keys.
-      const target = event.target as HTMLElement | null
-      if (target?.closest('[role="tablist"], [role="group"], input')) return
+      const target = event.target
+      if (
+        target instanceof Element &&
+        target.closest('[role="tablist"], [role="group"], input')
+      )
+        return
       const key = event.key.toLowerCase()
       const page = Number(event.key)
       if (key === "escape") setView("all")
@@ -113,8 +117,6 @@ export function PreviewViewer() {
 
   return (
     <Tabs.Root value={view} onValueChange={(v) => setView(v as View)}>
-      <EinkFilter />
-
       {/* Which page and the panel's look; then when, and what the device reported */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -140,7 +142,7 @@ export function PreviewViewer() {
           <Toggle
             pressed={eink}
             onPressedChange={setEink}
-            title="The panel's 16 greys (G)"
+            title="The panel's ink and paper (G)"
             className="group inline-flex min-h-9 items-center gap-2 rounded-lg border px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-pressed:bg-muted/60 data-pressed:text-foreground"
           >
             <ContrastIcon
