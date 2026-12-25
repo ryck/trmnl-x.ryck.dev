@@ -26,6 +26,13 @@ export function SiteHeader() {
         */}
         <nav className="flex items-center gap-3 font-mono text-xs text-muted-foreground max-[359px]:gap-1.5 sm:gap-6 sm:text-sm">
           <Link
+            to="/preview"
+            className={navLink}
+            activeProps={{ className: navLinkActive }}
+          >
+            Preview
+          </Link>
+          <Link
             to="/reference"
             className={navLink}
             activeProps={{ className: navLinkActive }}

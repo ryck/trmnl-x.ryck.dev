@@ -1,0 +1,1585 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1872px;
+        height: 1404px;
+        background: #fff;
+        color: #000;
+        font-family: Inter, sans-serif;
+        overflow: hidden;
+      }
+      small {
+        font-size: 0.6em;
+        font-weight: 400;
+        margin-left: 2px;
+      }
+      .muted {
+        color: #555;
+        font-size: 26px;
+      }
+      .notice {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 30px;
+        line-height: 1.25;
+        padding: 6px 0;
+      }
+      .notice svg {
+        flex: none;
+      }
+      .notice b {
+        display: block;
+        font-weight: 700;
+      }
+      .notice span {
+        display: block;
+        font-size: 24px;
+        margin-top: 4px;
+      }
+      .notice.error {
+        border: 3px solid #000;
+        border-radius: 14px;
+        padding: 20px 24px;
+      }
+      .notice.page {
+        margin: auto;
+        max-width: 1100px;
+        gap: 40px;
+        font-size: 48px;
+        padding: 48px 60px;
+      }
+      .notice.page svg {
+        width: 110px;
+        height: 110px;
+      }
+      .notice.page span {
+        font-size: 32px;
+        margin-top: 12px;
+      }
+
+      .screen {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 0 48px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 96px;
+        border-bottom: 2px solid #000;
+        margin-bottom: 36px;
+      }
+      .hdate {
+        font-size: 34px;
+        font-weight: 400;
+        color: #555;
+        display: flex;
+        align-items: baseline;
+        gap: 24px;
+      }
+      .htime {
+        font-weight: 700;
+        color: #000;
+      }
+      .hwx {
+        display: flex;
+        gap: 36px;
+        font-size: 32px;
+      }
+      .hitem {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hitem b {
+        font-weight: 600;
+      }
+      .body {
+        display: grid;
+        flex: 1;
+        min-height: 0;
+      }
+      .cols1 {
+        grid-template-columns: 1fr;
+      }
+      .cols2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cols3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .col {
+        padding: 0 40px;
+        border-left: 2px solid #000;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        min-width: 0;
+      }
+      .col:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+      .col:last-of-type {
+        padding-right: 0;
+      }
+      .col.center {
+        justify-content: center;
+        align-items: center;
+      }
+
+      .date {
+        font-size: 36px;
+        font-weight: 500;
+      }
+      .progress {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: auto;
+      }
+      .prow {
+        display: grid;
+        grid-template-columns: 92px 1fr 100px 72px;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+      }
+      .plabel {
+        font-weight: 600;
+      }
+      .pval {
+        text-align: right;
+        color: #555;
+      }
+      .ppct {
+        text-align: right;
+        font-weight: 600;
+      }
+      .bar {
+        height: 22px;
+        border: 2px solid #000;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .bar div {
+        height: 100%;
+        background: #000;
+      }
+
+      .ages {
+        display: flex;
+        flex-direction: column;
+      }
+      .age {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+        border-bottom: 1px solid #999;
+      }
+      .age .who {
+        font-size: 44px;
+        font-weight: 600;
+      }
+      .age .born {
+        font-size: 24px;
+        color: #555;
+        margin-top: 2px;
+      }
+      .age .num {
+        font-size: 48px;
+        font-weight: 600;
+      }
+      .xmas {
+        border-bottom: 0;
+      }
+
+      .now {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .now > svg {
+        flex: none;
+      }
+      .now.big {
+        align-items: flex-start;
+      }
+      .nowicon {
+        flex: none;
+        width: 248px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .nowicon span {
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+      }
+      .nowicon:not(.moon) span {
+        text-transform: capitalize;
+      }
+      .temp {
+        font-size: 136px;
+        font-weight: 600;
+        line-height: 0.9;
+        letter-spacing: -4px;
+      }
+      .now.big .temp {
+        font-size: 150px;
+        line-height: 200px;
+        flex: 1;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .desc {
+        font-size: 34px;
+        font-weight: 500;
+        text-transform: capitalize;
+        margin: 6px 0 4px;
+      }
+      .forecast {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        padding: 18px 0;
+      }
+      .forecast.hourly {
+        grid-template-columns: repeat(8, 1fr);
+        border-bottom: 0;
+      }
+      .fday {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .fname {
+        font-size: 26px;
+        font-weight: 600;
+      }
+      .fhi {
+        font-size: 32px;
+        font-weight: 600;
+      }
+      .flo {
+        font-size: 26px;
+        color: #555;
+      }
+      .sky {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .skyrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 36px;
+      }
+      .skyrow b {
+        font-weight: 600;
+        margin-right: 18px;
+      }
+
+      .aqi {
+        border: 2px solid #000;
+        border-radius: 16px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .aqimain {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .aqinum {
+        font-size: 96px;
+        font-weight: 700;
+        line-height: 1;
+        background: #000;
+        color: #fff;
+        border-radius: 12px;
+        padding: 6px 18px;
+      }
+      .aqilabel {
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .pollutants {
+        display: grid;
+        text-align: center;
+        flex: 1;
+      }
+      .pollutants b {
+        display: block;
+        font-size: 34px;
+        font-weight: 600;
+      }
+      .pollutants span {
+        font-size: 22px;
+        color: #555;
+      }
+
+      h2 {
+        font-size: 34px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .bus {
+        display: grid;
+        grid-template-columns: 84px 1fr 70px;
+        align-items: center;
+        gap: 16px;
+        font-size: 28px;
+        margin-top: -8px;
+      }
+      .route {
+        background: #000;
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+        border-radius: 8px;
+        padding: 4px 0;
+      }
+      .dest {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mins {
+        text-align: right;
+        font-weight: 600;
+      }
+      .train {
+        display: grid;
+        grid-template-columns: 96px 1fr 140px;
+        align-items: center;
+        gap: 16px;
+        font-size: 28px;
+        margin-top: -8px;
+      }
+      .ttime {
+        font-weight: 700;
+      }
+      .tstatus {
+        text-align: right;
+        font-weight: 600;
+      }
+      .plat {
+        font-size: 22px;
+        border: 2px solid #000;
+        border-radius: 6px;
+        padding: 0 6px;
+        margin-left: 6px;
+      }
+      .train.cancelled .ttime,
+      .train.cancelled .dest {
+        text-decoration: line-through;
+        color: #555;
+      }
+      .bins {
+        border: 2px solid #000;
+        border-radius: 16px;
+        padding: 16px 22px;
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .bins.urgent {
+        background: #000;
+        color: #fff;
+      }
+      .bintop {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .binwhen {
+        font-size: 34px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+        text-align: right;
+      }
+      .binnote {
+        font-size: 24px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .binrow {
+        display: flex;
+        gap: 34px;
+      }
+      .bin {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 24px;
+        font-weight: 500;
+      }
+      .binthen {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 24px;
+        color: #555;
+        border-top: 1px solid #999;
+        padding-top: 10px;
+      }
+      .thenicons {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .thenbin {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .bins.urgent .binthen {
+        color: #ccc;
+        border-color: #666;
+      }
+
+      .calhead {
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+        font-size: 26px;
+      }
+      .grid div {
+        height: 44px;
+        line-height: 40px;
+        border: 2px solid transparent;
+        border-radius: 8px;
+      }
+      .grid .dow {
+        font-weight: 600;
+        color: #555;
+        height: 32px;
+        line-height: 32px;
+      }
+      .cal.big .calhead {
+        font-size: 44px;
+        margin-bottom: 20px;
+      }
+      .cal.big .grid {
+        font-size: 38px;
+        gap: 10px;
+      }
+      .cal.big .grid div {
+        height: 92px;
+        line-height: 88px;
+      }
+      .cal.big .grid .dow {
+        height: 48px;
+        line-height: 48px;
+      }
+      .grid .we {
+        background: #ddd;
+      }
+      .grid .ha {
+        background: #000;
+        color: #fff;
+        font-weight: 700;
+      }
+      .grid .hb {
+        border-color: #000;
+        font-weight: 700;
+      }
+      .grid .ha.hb {
+        box-shadow: inset 0 0 0 4px #fff;
+      }
+      .grid .today {
+        outline: 4px solid #000;
+        outline-offset: 2px;
+        font-weight: 700;
+      }
+      .legend {
+        display: flex;
+        gap: 26px;
+        font-size: 24px;
+        color: #333;
+        margin-top: 16px;
+      }
+      .k {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        margin-right: 8px;
+        vertical-align: -3px;
+      }
+      .k.ha {
+        background: #000;
+      }
+      .k.hb {
+        border: 2px solid #000;
+      }
+      .k.we {
+        background: #ddd;
+      }
+      .hols {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 2px solid #000;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 30px;
+      }
+      .hol {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        white-space: nowrap;
+      }
+      .hol.past .holname {
+        text-decoration: line-through;
+        text-decoration-thickness: 3px;
+      }
+      .hol .k {
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        flex: none;
+        box-sizing: border-box;
+      }
+      .k.ha.hb {
+        border: 2px solid #000;
+        box-shadow: inset 0 0 0 3px #fff;
+      }
+      .hol b {
+        width: 110px;
+      }
+      .holname {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .wifititle {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .summary {
+        font-size: 30px;
+        line-height: 1.35;
+        border-left: 6px solid #000;
+        padding-left: 20px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .tile {
+        border: 2px solid #000;
+        border-radius: 16px;
+        padding: 16px 20px;
+      }
+      .tlabel {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        color: #333;
+      }
+      .tval {
+        font-size: 52px;
+        font-weight: 600;
+        margin: 6px 0 2px;
+      }
+      .tsub {
+        font-size: 22px;
+        color: #555;
+      }
+      .chart text {
+        font-family: Inter, sans-serif;
+      }
+      .chead {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 30px;
+        margin-bottom: 8px;
+      }
+      .chead span {
+        font-size: 22px;
+        color: #333;
+      }
+      .k.line {
+        height: 5px;
+        background: #000;
+        border-radius: 3px;
+        margin-left: 16px;
+      }
+      .k.bar {
+        background: #c8c8c8;
+        margin-left: 16px;
+      }
+      .week {
+        display: flex;
+        flex-direction: column;
+      }
+      .wrow {
+        display: grid;
+        grid-template-columns: 96px 44px 76px 64px 1fr 64px;
+        align-items: center;
+        gap: 14px;
+        font-size: 30px;
+        padding: 9px 0;
+        border-bottom: 1px solid #999;
+      }
+      .wrow:last-child {
+        border-bottom: 0;
+      }
+      .wday {
+        font-weight: 600;
+      }
+      .wpop {
+        font-size: 24px;
+        color: #555;
+        text-align: right;
+      }
+      .wlo {
+        color: #555;
+        text-align: right;
+      }
+      .whi {
+        font-weight: 600;
+      }
+      .wbar {
+        position: relative;
+        height: 16px;
+        background: #e4e4e4;
+        border-radius: 8px;
+      }
+      .wbar div {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: #000;
+        border-radius: 8px;
+      }
+      .wifimini {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        margin-top: auto;
+      }
+      .wifimini .qr svg {
+        width: 260px;
+        height: 260px;
+        display: block;
+      }
+      .wifimini .wifititle {
+        font-size: 40px;
+        margin-bottom: 8px;
+      }
+      .compliment {
+        border-top: 2px solid #000;
+        margin-top: 28px;
+        padding: 22px 0 26px;
+        text-align: center;
+        font-size: 34px;
+        font-style: italic;
+        font-weight: 300;
+      }
+      .sunev .fhi {
+        font-size: 26px;
+        font-weight: 600;
+      }
+      .forecast.hourly .fname {
+        font-size: 23px;
+      }
+      .nowstats {
+        margin-left: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        font-size: 34px;
+        color: #333;
+      }
+      .nowstats div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .nowstats b {
+        font-weight: 600;
+        color: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen">
+      <header>
+        <div class="hdate">
+          <span class="htime">21:00</span>Friday, 25 December 2026
+        </div>
+        <div class="hwx">
+          <span class="hitem">
+            <svg
+              class="lucide lucide-cloud"
+              xmlns="http://www.w3.org/2000/svg"
+              width="38"
+              height="38"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            </svg>
+            <b>13°</b></span
+          >
+          <span class="hitem">
+            <svg
+              class="lucide lucide-sunrise"
+              xmlns="http://www.w3.org/2000/svg"
+              width="38"
+              height="38"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v6" />
+              <path d="M16 17a4 4 0 0 0-8 0" />
+              <path d="m19.07 9.93-1.41 1.41" />
+              <path d="M2 17h2" />
+              <path d="M20 17h2" />
+              <path d="M22 21H2" />
+              <path d="m4.93 9.93 1.41 1.41" />
+              <path d="m9 6 3-3 3 3" />
+            </svg>
+            08:05</span
+          >
+          <span class="hitem">
+            <svg
+              class="lucide lucide-sunset"
+              xmlns="http://www.w3.org/2000/svg"
+              width="38"
+              height="38"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 9V3" />
+              <path d="m15 6-3 3-3-3" />
+              <path d="M16 17a4 4 0 0 0-8 0" />
+              <path d="m19.07 9.93-1.41 1.41" />
+              <path d="M2 17h2" />
+              <path d="M20 17h2" />
+              <path d="M22 21H2" />
+              <path d="m4.93 9.93 1.41 1.41" />
+            </svg>
+            15:55</span
+          >
+          <span class="hitem"
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="38"
+              height="38"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="9.5" cy="10.5" r="2" />
+              <path d="M15 15h.01" />
+            </svg>
+            Full moon</span
+          >
+          <span class="hitem">
+            <svg
+              class="lucide lucide-wifi-zero"
+              xmlns="http://www.w3.org/2000/svg"
+              width="38"
+              height="38"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20h.01" />
+            </svg> </span
+          ><span class="hitem">
+            <svg
+              class="lucide lucide-battery-low"
+              xmlns="http://www.w3.org/2000/svg"
+              width="38"
+              height="38"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 14v-4" />
+              <path d="M6 14v-4" />
+              <rect x="2" y="6" width="16" height="12" rx="2" />
+            </svg>
+          </span>
+        </div>
+      </header>
+      <div class="body cols2">
+        <div class="col">
+          <div class="now">
+            <svg
+              class="lucide lucide-cloud"
+              xmlns="http://www.w3.org/2000/svg"
+              width="150"
+              height="150"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            </svg>
+            <div>
+              <div class="temp">13°</div>
+              <div class="desc">overcast clouds</div>
+            </div>
+            <div class="nowstats">
+              <div>
+                <svg
+                  class="lucide lucide-thermometer"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" />
+                </svg>
+                Feels <b>13°</b>
+              </div>
+              <div>
+                <svg
+                  class="lucide lucide-droplets"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"
+                  />
+                  <path
+                    d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"
+                  />
+                </svg>
+                <b>86%</b>
+              </div>
+              <div>
+                <svg
+                  class="lucide lucide-wind"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+                  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+                  <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
+                </svg>
+                <b>22</b> km/h
+              </div>
+            </div>
+          </div>
+          <div class="summary">There will be partly cloudy today</div>
+          <div
+            class="forecast hourly"
+            style="grid-template-columns: repeat(10, 1fr)"
+          >
+            <div class="fday">
+              <div class="fname">22:00</div>
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+
+              <div class="fhi">13°</div>
+              <div class="flo">0%</div>
+            </div>
+            <div class="fday">
+              <div class="fname">01:00</div>
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+
+              <div class="fhi">13°</div>
+              <div class="flo">0%</div>
+            </div>
+            <div class="fday">
+              <div class="fname">04:00</div>
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+
+              <div class="fhi">12°</div>
+              <div class="flo">0%</div>
+            </div>
+            <div class="fday">
+              <div class="fname">07:00</div>
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+
+              <div class="fhi">12°</div>
+              <div class="flo">0%</div>
+            </div>
+            <div class="fday sunev">
+              <div class="fname">08:05</div>
+              <svg
+                class="lucide lucide-sunrise"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v6" />
+                <path d="M16 17a4 4 0 0 0-8 0" />
+                <path d="m19.07 9.93-1.41 1.41" />
+                <path d="M2 17h2" />
+                <path d="M20 17h2" />
+                <path d="M22 21H2" />
+                <path d="m4.93 9.93 1.41 1.41" />
+                <path d="m9 6 3-3 3 3" />
+              </svg>
+
+              <div class="fhi">Rise</div>
+              <div class="flo">&nbsp;</div>
+            </div>
+            <div class="fday">
+              <div class="fname">10:00</div>
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+
+              <div class="fhi">12°</div>
+              <div class="flo">0%</div>
+            </div>
+            <div class="fday">
+              <div class="fname">13:00</div>
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+
+              <div class="fhi">13°</div>
+              <div class="flo">11%</div>
+            </div>
+            <div class="fday sunev">
+              <div class="fname">15:56</div>
+              <svg
+                class="lucide lucide-sunset"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 9V3" />
+                <path d="m15 6-3 3-3-3" />
+                <path d="M16 17a4 4 0 0 0-8 0" />
+                <path d="m19.07 9.93-1.41 1.41" />
+                <path d="M2 17h2" />
+                <path d="M20 17h2" />
+                <path d="M22 21H2" />
+                <path d="m4.93 9.93 1.41 1.41" />
+              </svg>
+
+              <div class="fhi">Set</div>
+              <div class="flo">&nbsp;</div>
+            </div>
+            <div class="fday">
+              <div class="fname">16:00</div>
+              <svg
+                class="lucide lucide-cloud-rain"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+                />
+                <path d="M16 14v6" />
+                <path d="M8 14v6" />
+                <path d="M12 16v6" />
+              </svg>
+
+              <div class="fhi">13°</div>
+              <div class="flo">100%</div>
+            </div>
+            <div class="fday">
+              <div class="fname">19:00</div>
+              <svg
+                class="lucide lucide-cloud-rain"
+                xmlns="http://www.w3.org/2000/svg"
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+                />
+                <path d="M16 14v6" />
+                <path d="M8 14v6" />
+                <path d="M12 16v6" />
+              </svg>
+
+              <div class="fhi">7°</div>
+              <div class="flo">20%</div>
+            </div>
+          </div>
+          <div class="forecast">
+            <div class="fday">
+              <div class="fname">Sat</div>
+
+              <svg
+                class="lucide lucide-cloud-rain"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+                />
+                <path d="M16 14v6" />
+                <path d="M8 14v6" />
+                <path d="M12 16v6" />
+              </svg>
+              <div class="fhi">13°</div>
+              <div class="flo">6°</div>
+            </div>
+            <div class="fday">
+              <div class="fname">Sun</div>
+
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+              <div class="fhi">11°</div>
+              <div class="flo">5°</div>
+            </div>
+            <div class="fday">
+              <div class="fname">Mon</div>
+
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+              <div class="fhi">11°</div>
+              <div class="flo">9°</div>
+            </div>
+            <div class="fday">
+              <div class="fname">Tue</div>
+
+              <svg
+                class="lucide lucide-cloud-rain"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+                />
+                <path d="M16 14v6" />
+                <path d="M8 14v6" />
+                <path d="M12 16v6" />
+              </svg>
+              <div class="fhi">10°</div>
+              <div class="flo">7°</div>
+            </div>
+            <div class="fday">
+              <div class="fname">Wed</div>
+
+              <svg
+                class="lucide lucide-cloud"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+              </svg>
+              <div class="fhi">7°</div>
+              <div class="flo">4°</div>
+            </div>
+            <div class="fday">
+              <div class="fname">Thu</div>
+
+              <svg
+                class="lucide lucide-cloud-snow"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+                />
+                <path d="M8 15h.01" />
+                <path d="M8 19h.01" />
+                <path d="M12 17h.01" />
+                <path d="M12 21h.01" />
+                <path d="M16 15h.01" />
+                <path d="M16 19h.01" />
+              </svg>
+              <div class="fhi">6°</div>
+              <div class="flo">3°</div>
+            </div>
+            <div class="fday">
+              <div class="fname">Fri</div>
+
+              <svg
+                class="lucide lucide-cloud-rain"
+                xmlns="http://www.w3.org/2000/svg"
+                width="52"
+                height="52"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
+                />
+                <path d="M16 14v6" />
+                <path d="M8 14v6" />
+                <path d="M12 16v6" />
+              </svg>
+              <div class="fhi">12°</div>
+              <div class="flo">4°</div>
+            </div>
+          </div>
+          <div class="aqi">
+            <div class="aqimain">
+              <span class="aqinum">34</span>
+              <div class="aqilabel">Good</div>
+            </div>
+            <div
+              class="pollutants"
+              style="grid-template-columns: repeat(4, 1fr)"
+            >
+              <div>
+                <b>34</b><span>PM<sub>2.5</sub></span>
+              </div>
+              <div>
+                <b>12</b><span>PM<sub>10</sub></span>
+              </div>
+              <div>
+                <b>25.2</b><span>O<sub>3</sub></span>
+              </div>
+              <div>
+                <b>7.8</b><span>NO<sub>2</sub></span>
+              </div>
+            </div>
+          </div>
+          <div class="progress">
+            <div class="prow">
+              <span class="plabel">Year</span>
+              <div class="bar"><div style="width: 98%"></div></div>
+              <span class="pval">359/365</span><span class="ppct">98%</span>
+            </div>
+            <div class="prow">
+              <span class="plabel">Month</span>
+              <div class="bar"><div style="width: 81%"></div></div>
+              <span class="pval">25/31</span><span class="ppct">81%</span>
+            </div>
+            <div class="prow">
+              <span class="plabel">Week</span>
+              <div class="bar"><div style="width: 71%"></div></div>
+              <span class="pval">5/7</span><span class="ppct">71%</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <h2>
+            <svg
+              class="lucide lucide-bus-front"
+              xmlns="http://www.w3.org/2000/svg"
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 6 2 7" />
+              <path d="M10 6h4" />
+              <path d="m22 7-2-1" />
+              <rect width="16" height="16" x="4" y="3" rx="2" />
+              <path d="M4 11h16" />
+              <path d="M8 15h.01" />
+              <path d="M16 15h.01" />
+              <path d="M6 19v2" />
+              <path d="M18 21v-2" />
+            </svg>
+            Demo Stop
+          </h2>
+          <div class="bus">
+            <span class="route">N9</span><span class="dest">Aldwych</span
+            ><span class="mins">2'</span>
+          </div>
+          <div class="bus">
+            <span class="route">23</span
+            ><span class="dest">Westbourne Park</span
+            ><span class="mins">11'</span>
+          </div>
+          <div class="bus">
+            <span class="route">N87</span><span class="dest">Wandsworth</span
+            ><span class="mins">25'</span>
+          </div>
+          <h2>
+            <svg
+              class="lucide lucide-train-front"
+              xmlns="http://www.w3.org/2000/svg"
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" />
+              <path d="m9 15-1-1" />
+              <path d="m15 15 1-1" />
+              <path
+                d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"
+              />
+              <path d="m8 19-2 3" />
+              <path d="m16 19 2 3" />
+            </svg>
+            Paddington → Reading
+          </h2>
+          <div class="train">
+            <span class="ttime">21:18</span>
+            <span class="dest">Reading <span class="plat">P4</span></span>
+            <span class="tstatus">On time</span>
+          </div>
+          <div class="train">
+            <span class="ttime">21:48</span>
+            <span class="dest"
+              >Didcot Parkway <span class="plat">P3</span></span
+            >
+            <span class="tstatus">On time</span>
+          </div>
+          <div class="bins">
+            <div class="bintop">
+              <div class="binrow">
+                <div class="bin">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M10 11v3" />
+                    <path d="M14 11h.01" />
+                    <path d="M17.5 15.4V14a1 1 0 0 1 1-1" />
+                    <path d="M19 6v2.5" />
+                    <path
+                      d="M20.6 21.3a6.8 6.8 0 0 0 1.4-3.8 2.75 2.75 0 0 0-4.5-2.1 2.75 2.75 0 0 0-4.5 2.1 6.8 6.8 0 0 0 1.4 3.8 1.4 1.4 0 0 0 1.7.4 2.6 2.6 0 0 1 2.8 0 1.4 1.4 0 0 0 1.7-.4"
+                    />
+                    <path d="M3 6h18" />
+                    <path d="M8 22H7a2 2 0 0 1-2-2V6" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  <span>Food</span>
+                </div>
+                <div class="bin">
+                  <svg
+                    class="lucide lucide-recycle"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5"
+                    />
+                    <path
+                      d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12"
+                    />
+                    <path d="m14 16-3 3 3 3" />
+                    <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
+                    <path
+                      d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843"
+                    />
+                    <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
+                  </svg>
+                  <span>Recycling</span>
+                </div>
+              </div>
+              <div class="binwhen">Tue 29 Dec</div>
+            </div>
+            <div class="binthen">
+              <span class="thenicons"
+                ><span class="thenbin"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M10 11v3" />
+                    <path d="M14 11h.01" />
+                    <path d="M17.5 15.4V14a1 1 0 0 1 1-1" />
+                    <path d="M19 6v2.5" />
+                    <path
+                      d="M20.6 21.3a6.8 6.8 0 0 0 1.4-3.8 2.75 2.75 0 0 0-4.5-2.1 2.75 2.75 0 0 0-4.5 2.1 6.8 6.8 0 0 0 1.4 3.8 1.4 1.4 0 0 0 1.7.4 2.6 2.6 0 0 1 2.8 0 1.4 1.4 0 0 0 1.7-.4"
+                    />
+                    <path d="M3 6h18" />
+                    <path d="M8 22H7a2 2 0 0 1-2-2V6" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  Food</span
+                ><span class="thenbin">
+                  <svg
+                    class="lucide lucide-trash-2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>
+                  General</span
+                ></span
+              ><span>Tue 5 Jan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compliment">Happy Christmas!</div>
+    </div>
+  </body>
+</html>

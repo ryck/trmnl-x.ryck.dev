@@ -22,6 +22,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sync:changelog": "cp ../trmnl-x/CHANGELOG.md src/data/changelog.md",
+    "sync:preview": "node scripts/sync-preview.mjs",
     "ncu": "pnpm dlx npm-check-updates --interactive --format group --cooldown 1d"
   },
   "dependencies": {

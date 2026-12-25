@@ -130,6 +130,15 @@ function Home() {
 
         <section className="mx-auto w-full max-w-5xl px-6 pb-16">
           <ScreenTabs />
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link to="/preview" />}
+            className="mt-6"
+          >
+            Try the interactive preview
+            <ArrowRightIcon data-icon="inline-end" />
+          </Button>
         </section>
 
         <section className="mx-auto grid w-full max-w-5xl gap-8 px-6 pb-20 sm:grid-cols-2 lg:grid-cols-3">

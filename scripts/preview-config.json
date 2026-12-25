@@ -1,0 +1,91 @@
+{
+  "timezone": "Europe/London",
+  "api": "http://127.0.0.1:9",
+  "location": {
+    "lat": 51.508,
+    "lon": -0.128,
+    "aqiCity": "London"
+  },
+  "busStop": {
+    "id": "490000000X",
+    "name": "Demo Stop"
+  },
+  "spainRegion": {
+    "code": "ES-MD",
+    "name": "Madrid"
+  },
+  "people": [
+    {
+      "name": "Alex",
+      "born": "1985-03-02T00:00",
+      "timeUnknown": true
+    },
+    {
+      "name": "Sam",
+      "born": "1988-07-21T00:00",
+      "timeUnknown": true
+    },
+    {
+      "name": "Mia",
+      "born": "2016-05-09T06:40"
+    },
+    {
+      "name": "Leo",
+      "born": "2021-11-30T19:05"
+    }
+  ],
+  "bins": {
+    "cutoffHour": 7,
+    "collections": [
+      {
+        "name": "Food",
+        "icon": "trash-apple",
+        "dayOfWeek": 2,
+        "frequency": "weekly",
+        "weekOffset": 0,
+        "referenceDate": "2024-12-03"
+      },
+      {
+        "name": "Recycling",
+        "icon": "recycle",
+        "dayOfWeek": 2,
+        "frequency": "biweekly",
+        "weekOffset": 0,
+        "referenceDate": "2024-12-03"
+      },
+      {
+        "name": "General",
+        "icon": "trash-2",
+        "dayOfWeek": 2,
+        "frequency": "biweekly",
+        "weekOffset": 1,
+        "referenceDate": "2024-12-03"
+      }
+    ],
+    "holidayExceptions": {}
+  },
+  "wifi": {
+    "ssid": "Guest",
+    "password": "guest-password",
+    "security": "WPA"
+  },
+  "holidays": [
+    {
+      "country": "GB",
+      "region": "GB-ENG",
+      "label": "UK bank holiday",
+      "localNames": true
+    },
+    {
+      "country": "ES",
+      "region": "ES-MD",
+      "label": "Spain / Madrid"
+    }
+  ],
+  "trains": {
+    "from": "PAD",
+    "to": "RDG",
+    "label": "Paddington → Reading",
+    "token": "demo"
+  }
+}
