@@ -9,6 +9,7 @@
     "url": "git+https://github.com/ryck/trmnl-x.ryck.dev.git"
   },
   "scripts": {
+    "prepare": "lefthook install",
     "dev": "portless run --name trmnl-x vite dev",
     "build": "vite build",
     "preview": "vite preview",
@@ -47,6 +48,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
+    "lefthook": "^2.3.3",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "playwright": "latest",

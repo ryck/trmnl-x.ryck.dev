@@ -2,3 +2,5 @@ allowBuilds:
   esbuild: true
   lightningcss: true
   unrs-resolver: true
+  # Hooks are installed by the prepare script instead
+  lefthook: false
