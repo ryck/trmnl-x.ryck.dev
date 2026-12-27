@@ -20,7 +20,7 @@
     {
       // Written by the shadcn CLI and reinstated verbatim on every
       // `shadcn add`, so any fix here is undone at the next update.
-      "files": ["src/components/ui/**", "src/lib/utils.ts"],
+      "files": ["src/components/ui/**"],
       "rules": {
         "react/jsx-no-constructed-context-values": "off",
         // item.tsx's ItemGroup is a <div role="list"> by design: it takes any

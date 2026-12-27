@@ -24,7 +24,7 @@ import {
 
 import { PanelFrame } from "@/components/panel-frame"
 import { moments, previewPages, type PreviewPage } from "@/data/preview"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 type View = "all" | PreviewPage
 

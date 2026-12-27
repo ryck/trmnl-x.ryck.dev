@@ -2,7 +2,7 @@ import { CheckIcon, CopyIcon } from "lucide-react"
 
 import { useCopy } from "@/hooks/use-copy"
 import { codeClass } from "@/lib/code"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 /** A command that copies itself when clicked, styled as inline code. */
 export function CopyCode({ command }: { command: string }) {

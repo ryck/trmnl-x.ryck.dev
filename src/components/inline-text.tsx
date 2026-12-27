@@ -2,7 +2,7 @@ import { CopyCode } from "@/components/copy-code"
 import { codeClass } from "@/lib/code"
 import { textLink } from "@/lib/link"
 import { parseInline } from "@/lib/inline"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 /** Colours the ✓ and ✗ in plain text, as the `update` script does. */
 const colourMarks = (text: string) =>

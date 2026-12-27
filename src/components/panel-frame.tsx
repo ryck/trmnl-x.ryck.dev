@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 /** The TRMNL X panel, in CSS pixels: the size every page is rendered at. */
 export const PANEL = { width: 1872, height: 1404 } as const
