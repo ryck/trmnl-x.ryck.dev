@@ -2,6 +2,16 @@
 
 What changed in how trmnl-x works, newest first and grouped by day. Docs, screenshots and other internal changes are left out.
 
+## 2026-12-29
+
+### Added
+
+- A bin collection moved by `bins.holidayExceptions` is marked: "Moved from <original date>" under the next collection's date, and a curved arrow next to the following collection's date.
+
+### Changed
+
+- The Docker image runs Node 26 on Debian 13, with Chromium 156.
+
 ## 2026-12-24
 
 ### Added
