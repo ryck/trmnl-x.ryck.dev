@@ -4,3 +4,10 @@ allowBuilds:
   unrs-resolver: true
   # Hooks are installed by the prepare script instead
   lefthook: false
+permissions:
+  "@tanstack/react-router":
+    skills: [migrate-from-react-router, react-router, router-query]
+  "@tanstack/react-start":
+    skills: [migrate-from-nextjs, react-start]
+  "@tanstack/router-plugin":
+    skills: true
