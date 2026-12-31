@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/react"
 
 import appCss from "@/styles/globals.css?url"
 
-import { NotFound } from "@/components/not-found"
+import { NotFound, notFoundMeta } from "@/components/not-found"
 import { themeScript } from "@/components/theme-toggle"
 import { homeUrl, site } from "@/lib/site"
 
@@ -12,7 +12,7 @@ const DESCRIPTION =
   "Weather, buses, trains, bin day, ages and a family calendar on a TRMNL X, rendered by a small self-hosted BYOS server you run with Docker."
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -39,6 +39,9 @@ export const Route = createRootRoute({
       { property: "og:video:width", content: "1200" },
       { property: "og:video:height", content: "630" },
       { name: "theme-color", content: "#0a0a0a" },
+      // Nothing but the root matched: the address is missing. Later
+      // entries win, so this replaces the title
+      ...(matches.length === 1 ? notFoundMeta : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },

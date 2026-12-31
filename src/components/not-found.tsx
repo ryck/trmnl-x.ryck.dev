@@ -4,6 +4,13 @@ import { buttonVariants } from "@/components/ui/button"
 
 import { SiteShell } from "./site-shell"
 
+/** The 404 page's title, and kept out of search results: for the root
+ * route when nothing else matches, as in the 404.html the build writes. */
+export const notFoundMeta = [
+  { title: "Page not found · trmnl-x" },
+  { name: "robots", content: "noindex" },
+]
+
 export function NotFound() {
   return (
     <SiteShell>

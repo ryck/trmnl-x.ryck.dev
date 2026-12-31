@@ -5,6 +5,8 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
+import { RENDER_404 } from "./src/lib/render-404.ts"
+
 const config = defineConfig({
   resolve: {
     tsconfigPaths: true,
@@ -44,6 +46,17 @@ const config = defineConfig({
     // with no serverless runtime, matching the sibling project sites.
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true },
+      pages: [
+        // The 404 page, rendered at a missing address, as 404.html, which
+        // Vercel serves for missing addresses: see src/server.ts
+        {
+          path: "/404",
+          prerender: {
+            outputPath: "/404.html",
+            headers: { [RENDER_404]: "1" },
+          },
+        },
+      ],
     }),
     viteReact(),
   ],
