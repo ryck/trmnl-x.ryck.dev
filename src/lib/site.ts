@@ -14,5 +14,9 @@ export const site = {
   image: "ghcr.io/ryck/trmnl-x-server",
 } as const
 
+/** The home page's own URL, with the slash, as browsers and the sitemap
+ * write it: the canonical URL. `site.url` is the origin, for joining. */
+export const homeUrl = `${site.url}/`
+
 /** Run the published image with your config mounted read-only. */
 export const runCommand = `docker run -d -p 4322:4322 -v ./config.json:/app/config.json:ro ${site.image}`

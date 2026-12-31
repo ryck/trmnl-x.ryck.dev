@@ -5,7 +5,7 @@ import appCss from "@/styles/globals.css?url"
 
 import { NotFound } from "@/components/not-found"
 import { themeScript } from "@/components/theme-toggle"
-import { site } from "@/lib/site"
+import { homeUrl, site } from "@/lib/site"
 
 const TITLE = "trmnl-x — a home dashboard for the TRMNL X e-ink display"
 const DESCRIPTION =
@@ -22,7 +22,7 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: site.name },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: site.url },
+      { property: "og:url", content: homeUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
