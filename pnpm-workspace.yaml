@@ -5,6 +5,8 @@ allowBuilds:
   # Hooks are installed by the prepare script instead
   lefthook: false
 permissions:
+  "@tanstack/react-hotkeys":
+    skills: true
   "@tanstack/react-router":
     skills: [migrate-from-react-router, react-router, router-query]
   "@tanstack/react-start":
