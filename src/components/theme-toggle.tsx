@@ -1,3 +1,4 @@
+import { useHotkey } from "@tanstack/react-hotkeys"
 import { MoonIcon, SunIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -32,6 +33,8 @@ function toggleTheme() {
  * way there is no state to get out of sync at all.
  */
 export function ThemeToggle() {
+  // T then T, as on yonks: unannounced, for whoever finds it
+  useHotkey(["T", "T"], toggleTheme)
   return (
     <Button
       variant="ghost"
